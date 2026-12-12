@@ -28,7 +28,7 @@ for name in [
     "Azure",
     "GCP",
     "Excel",
-    "Spark",
+    "Apache Spark",
     "Kafka",
     "React",
     "TypeScript",
@@ -55,7 +55,9 @@ for name in [
 
 
 def present(term, text):
-    return bool(re.search(r"(?<!\w)" + re.escape(term) + r"(?!\w)", text, re.IGNORECASE))
+    return bool(
+        re.search(r"(?<!\w)" + re.escape(term) + r"(?!\w)", text, re.IGNORECASE)
+    )
 
 
 def canonical(term):
@@ -371,6 +373,12 @@ def report(s):
         asof=s["asof"],
         request=r,
         questions=s.get("history", []),
+        plan=dict(
+            titles=s["variants"],
+            location=r["location"],
+            windows_days=[7, 30, 60],
+            target=r["target"],
+        ),
         attempts=s["attempts"],
         analysed=n,
         batches=[b["method"] for b in batches],

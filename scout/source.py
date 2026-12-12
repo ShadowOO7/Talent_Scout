@@ -123,9 +123,14 @@ def get_json(url, params=None):
             error = f"HTTP {status}"
             if status not in (408, 429) and status < 500:
                 break
-            delay = float(response.headers.get("Retry-After", 2**attempt))
+            try:
+                delay = float(response.headers.get("Retry-After", 2**attempt))
+            except ValueError:
+                break
             if not 0 <= delay <= 8:
                 break
+        except ImportError:
+            raise RuntimeError("Missing network transport dependency") from None
         except httpx.RequestError:
             error, delay = "connection error or timeout", 2**attempt
         except ValueError:
@@ -150,7 +155,16 @@ def matches(j, r, titles, days, asof):
         return False
     if not any(contains(j.title, t) for t in titles):
         return False
-    if not contains(j.location, r.location):
+    aliases = {
+        "bangalore": "bengaluru",
+        "bengaluru": "bangalore",
+        "united states": "usa",
+        "usa": "united states",
+    }
+    if not any(
+        contains(j.location, loc)
+        for loc in (r.location, aliases.get(r.location.lower(), ""))
+    ):
         return False
     if r.seniority and not contains(j.title, r.seniority):
         return False
@@ -243,7 +257,7 @@ def dedupe(rows):
     for j in sorted(rows, key=lambda x: x["posted"], reverse=True):
         keys = {
             ("id", j["id"]),
-            ("url", j["url"].split("?")[0]),
+            ("url", j["url"].split("#")[0]),
             ("job", *(tuple(words(j[k])) for k in ("title", "employer", "location"))),
         }
         if seen.isdisjoint(keys):

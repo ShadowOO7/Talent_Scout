@@ -20,13 +20,22 @@ class Plan(BaseModel):
     location_question: str
 
 
+class Attempt(TypedDict):
+    days: int
+    titles: list[str]
+    matched: int
+    duplicates: int
+    unique: int
+    issues: list[str]
+
+
 class State(TypedDict, total=False):
     request: dict
     asof: str
     variants: list[str]
     questions: dict[str, str]
     history: list[dict]
-    attempts: list[dict]
+    attempts: list[Attempt]
     jobs: list[dict]
     batches: Annotated[list[dict], operator.add]
     warnings: Annotated[list[str], operator.add]
@@ -49,6 +58,15 @@ VAGUE = {
     "it",
     "whatever",
     "not sure",
+    "not sure yet",
+    "any role",
+    "any city",
+    "no idea",
+    "anything",
+    "doesn t matter",
+    "i dont know",
+    "i do not know",
+    "i don t know",
     "idk",
     "unsure",
     "same",
@@ -73,7 +91,7 @@ REGIONS = {
 ALIASES = {
     "software engineer": ["Software Developer", "Fullstack Engineer"],
     "data analyst": ["BI Analyst", "Analytics Specialist"],
-    "account executive": ["Sales Executive", "Account Manager"],
+    "account executive": ["Sales Executive", "Enterprise Account Executive"],
 }
 
 
@@ -95,15 +113,18 @@ def inspect_request(state, model):
                 ]
             )
             variants = plan.variants
-            if plan.role_question and not state.get("history"):
+            if plan.role_question:
                 q["role"] = plan.role_question
-            if plan.location_question and not state.get("history"):
+            if plan.location_question:
                 q["location"] = plan.location_question
         except Exception:
             notes.append("Model planning unavailable. Used local rules.")
-    if role in VAGUE or len("".join(words(role))) < 2:
+    if " ".join(words(role)) in VAGUE or role in VAGUE or len("".join(words(role))) < 2:
         q["role"] = "Which specific role or discipline, for example Software Engineer?"
-    if location in VAGUE | REGIONS or len("".join(words(location))) < 2:
+    if (
+        " ".join(words(location)) in VAGUE | REGIONS
+        or len("".join(words(location))) < 2
+    ):
         q["location"] = (
             "Which city or explicit area, for example Austin or statewide Texas?"
         )
@@ -112,7 +133,7 @@ def inspect_request(state, model):
             "stopped": "Still ambiguous after three answers. Start again with a specific title and location.",
             "warnings": notes,
         }
-    if location.startswith("statewide ") and len(location.split()) > 1:
+    if not q and location.startswith("statewide ") and len(location.split()) > 1:
         r.location = r.location.split(" ", 1)[1]
     variants = list(
         dict.fromkeys(

@@ -1,0 +1,237 @@
+{
+  "summary": "For Account Executive in USA, the search found 3 distinct ads from 2 employers. 3 were recent and 3 had comparable USD pay.",
+  "metrics": {
+    "postings": 3,
+    "last_week": 3,
+    "employers": {
+      "Qualtrics": 2,
+      "NavVis": 1
+    },
+    "skill_counts": {
+      "SaaS": 2,
+      "Salesforce": 1,
+      "negotiation": 1,
+      "CRM": 1
+    },
+    "disclosed": 3,
+    "disclosure_pct": 100.0,
+    "comparable": 3,
+    "currency": "USD",
+    "annual_median": 116250.0,
+    "middle_50": [
+      114450.0,
+      122625.0
+    ]
+  },
+  "insights": [
+    {
+      "finding": "3 unique matching ads across 2 employers.",
+      "confidence": "Low",
+      "count": 3,
+      "ids": [
+        "168517",
+        "168514",
+        "168469"
+      ]
+    },
+    {
+      "finding": "3 posted within seven days of the run date.",
+      "confidence": "Low",
+      "count": 3,
+      "ids": [
+        "168517",
+        "168514",
+        "168469"
+      ]
+    },
+    {
+      "finding": "3 of 3 have complete structured pay ranges (100.0%).",
+      "confidence": "Low",
+      "count": 3,
+      "ids": [
+        "168517",
+        "168514",
+        "168469"
+      ]
+    },
+    {
+      "finding": "Annual USD midpoint median 116,250.00.",
+      "confidence": "Low",
+      "count": 3,
+      "ids": [
+        "168517",
+        "168514",
+        "168469"
+      ]
+    },
+    {
+      "finding": "SaaS appears in 2 ads.",
+      "confidence": "Low",
+      "count": 2,
+      "ids": [
+        "168517",
+        "168469"
+      ]
+    },
+    {
+      "finding": "Salesforce appears in 1 ads.",
+      "confidence": "Low",
+      "count": 1,
+      "ids": [
+        "168517"
+      ]
+    },
+    {
+      "finding": "negotiation appears in 1 ads.",
+      "confidence": "Low",
+      "count": 1,
+      "ids": [
+        "168514"
+      ]
+    },
+    {
+      "finding": "CRM appears in 1 ads.",
+      "confidence": "Low",
+      "count": 1,
+      "ids": [
+        "168469"
+      ]
+    }
+  ],
+  "recommendations": {
+    "title": "Account Executive",
+    "annual_band": [
+      114450.0,
+      122625.0
+    ],
+    "skills": [
+      "SaaS",
+      "Salesforce",
+      "negotiation",
+      "CRM"
+    ]
+  },
+  "outlook": "Competitive",
+  "reason": "Provisional default only. Insufficient evidence to classify hiring pressure.",
+  "run_notes": {
+    "asof": "2026-12-12",
+    "request": {
+      "role": "Account Executive",
+      "location": "USA",
+      "country": "us",
+      "currency": "USD",
+      "seniority": "",
+      "mode": "any",
+      "target": 3,
+      "source": "snapshot"
+    },
+    "questions": [],
+    "plan": {
+      "titles": [
+        "Account Executive",
+        "Sales Executive",
+        "Enterprise Account Executive"
+      ],
+      "location": "USA",
+      "windows_days": [
+        7,
+        30,
+        60
+      ],
+      "target": 3
+    },
+    "attempts": [
+      {
+        "days": 7,
+        "titles": [
+          "Account Executive"
+        ],
+        "matched": 3,
+        "duplicates": 0,
+        "unique": 3,
+        "issues": []
+      }
+    ],
+    "analysed": 3,
+    "batches": [
+      "keywords"
+    ],
+    "assumptions": [
+      "Counts describe sampled ads, not vacancies or available talent.",
+      "Annual midpoints assume 2,080 hours, 52 weeks or 12 months. No FX conversion.",
+      "Skills are mentions, not verified requirements. Outlook uses demand only.",
+      "Jobicy remote listings only. Geography uses explicit labels.",
+      "Historical subset of Jobicy, retrieved 2026-12-12. Replay is not a current search."
+    ],
+    "warnings": [
+      "One employer accounts for more than half the ads. Pay and skills may reflect its practices."
+    ]
+  },
+  "evidence": [
+    {
+      "id": "168517",
+      "title": "Enterprise Account Executive - Healthcare Payers",
+      "employer": "Qualtrics",
+      "url": "https://jobicy.com/jobs/168517-enterprise-account-executive-healthcare-payers-2",
+      "location": "USA",
+      "posted": "2026-12-11",
+      "skills": [
+        "SaaS",
+        "Salesforce"
+      ],
+      "raw_range": [
+        105000.0,
+        153000.0
+      ],
+      "currency": "USD",
+      "period": "yearly",
+      "annual_midpoint": 129000.0,
+      "pay_note": "included",
+      "pay_mentioned": null,
+      "urgency": ""
+    },
+    {
+      "id": "168514",
+      "title": "Enterprise Account Executive - DoD/DoW",
+      "employer": "Qualtrics",
+      "url": "https://jobicy.com/jobs/168514-enterprise-account-executive-dod-dow-2",
+      "location": "USA",
+      "posted": "2026-12-11",
+      "skills": [
+        "negotiation"
+      ],
+      "raw_range": [
+        105000.0,
+        127500.0
+      ],
+      "currency": "USD",
+      "period": "yearly",
+      "annual_midpoint": 116250.0,
+      "pay_note": "included",
+      "pay_mentioned": null,
+      "urgency": ""
+    },
+    {
+      "id": "168469",
+      "title": "Account Executive",
+      "employer": "NavVis",
+      "url": "https://jobicy.com/jobs/168469-account-executive-48",
+      "location": "USA",
+      "posted": "2026-12-11",
+      "skills": [
+        "CRM",
+        "SaaS"
+      ],
+      "raw_range": [
+        90000.0,
+        135300.0
+      ],
+      "currency": "USD",
+      "period": "yearly",
+      "annual_midpoint": 112650.0,
+      "pay_note": "included",
+      "pay_mentioned": null,
+      "urgency": ""
+    }
+  ]
+}
