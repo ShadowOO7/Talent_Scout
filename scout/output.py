@@ -57,7 +57,7 @@ def md(data):
     if not notes["questions"]:
         lines.append("No clarification needed.")
     lines.append(
-        f"Analysed {m.postings} ads in {len(notes['batches'])} batches ({', '.join(sorted(set(notes['batches']))) or 'none'})."
+        f"Analysed {m.postings} ads in {len(notes['batches'])} {'batch' if len(notes['batches']) == 1 else 'batches'} ({', '.join(sorted(set(notes['batches']))) or 'none'})."
     )
     for a in notes["attempts"]:
         lines.append(

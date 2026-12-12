@@ -32,7 +32,7 @@ Top employers — Temporal Technologies (6), TRM Labs (1), Zencastr (1)
 
 **Which specific role or discipline, for example Software Engineer?** Software Engineer
 
-Analysed 8 ads in 1 batches (keywords).
+Analysed 8 ads in 1 batch (keywords).
 
 - 7 days · Software Engineer → 7 matches, 0 repeats, 7 cumulative.
 

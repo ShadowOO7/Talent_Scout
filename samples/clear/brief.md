@@ -31,7 +31,7 @@ Top employers — Qualtrics (2), NavVis (1)
 
 No clarification needed.
 
-Analysed 3 ads in 1 batches (keywords).
+Analysed 3 ads in 1 batch (keywords).
 
 - 7 days · Account Executive → 3 matches, 0 repeats, 3 cumulative.
 
