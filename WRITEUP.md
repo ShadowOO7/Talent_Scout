@@ -1,23 +1,23 @@
-# Talent Market Scout | Design note
+#Talent Market Scout
 
-**Question.** If a recruiter asks what to pay a software engineer in the US, how much confidence should they place in a number from a job feed?
+##Architecture
 
-## Architecture
+I built this as five LangGraph nodes. Intake validates the request and proposes equivalent titles, and Clarify handles any missing information. Search binds a LangChain tool to the model, checks the selected titles against the plan and fetches postings. Analyse puts those postings through structured extraction in parallel groups of 16. Brief then merges the results and validates a single Pydantic object, which serves both the Markdown and JSON outputs.
 
-I split the work into five LangGraph nodes. Intake validates the request and proposes equivalent titles. Clarify handles missing information. Search binds a LangChain tool to the model, checks the selected titles against the plan and fetches postings. Analyse runs parallel groups of 16 through structured extraction. Brief merges results and validates one Pydantic object for both Markdown and JSON.
+The request, date, questions, replies, search history, deduplicated ads, batch results, warnings and final report all sit together in the state. Conditional edges make both decisions visible. I leave language to the model and let Python calculate counts, midpoint quartiles and confidence from posting IDs, so you can check a claim without recreating a model response.
 
-The state keeps the request, date, questions, replies, search history, deduplicated ads, batch results, warnings and final report together. Conditional edges make both decisions visible. The model handles language, while Python calculates counts, midpoint quartiles and confidence from posting IDs. This separation makes it possible to check a claim without recreating a model response.
+##Human input and recovery
 
-## Human input and recovery
+A request for just "Engineer" pauses before anything is fetched. The graph checkpoints the pending questions with an in-memory saver, and the UI or CLI sends the answer through Command on the same thread. Intake checks the updated fields again. If three replies in a row are unclear, the run stops and offers guidance.
 
-“Engineer” pauses before the first fetch. The graph checkpoints the pending questions with an in-memory saver. The UI or CLI sends the answer through Command on the same thread. Intake checks the updated fields again. After three unclear replies the run stops with guidance. If the search falls short, it expands from 7 to 30 to 60 days and adds title variants while preserving geography.
+When a search falls short, it expands from 7 to 30 to 60 days and adds title variants. It keeps the same geography.
 
-## What can go wrong
+##What can go wrong
 
-In the US engineering replay, seven ads became eight after broadening. Six had comparable pay, giving a median annual midpoint of USD 223,230. Six also came from the same employer. A recruiter could mistake one employer’s salary practices for a national benchmark. The brief therefore marks the result Low and shows the sources.
+In the US engineering replay, seven ads became eight after broadening. Six had comparable pay, and their median annual midpoint was USD 223,230. Six also came from the same employer. A recruiter could easily read one employer's salary practices as a national benchmark, so the brief marks the result Low and shows the sources.
 
-Title matching misses some synonyms, and a skill mention can describe a company rather than a requirement. Keyword fallback also loses context. Pay disclosure excludes text-only offers. The required outlook is a demand proxy and remains provisional with little evidence. A process restart loses an unfinished clarification.
+Title matching misses some synonyms. A skill mention can describe the company instead of a requirement, and keyword fallback loses context too. Relying on disclosed pay leaves out text-only offers. The required outlook is only a proxy for demand, and it stays provisional when evidence is thin. An unfinished clarification is lost if the process restarts.
 
-## Next steps
+##Next steps
 
-I would evaluate relevance against recruiter-labelled ads, measure the effect of weighting employers equally, and calibrate hiring pressure against actual time-to-fill data. For a shared deployment I would add persistent, user-scoped checkpoints and a retention policy.
+I want to evaluate relevance against ads that recruiters have labelled, see what happens when employers are weighted equally, and calibrate hiring pressure against real time-to-fill data. A shared deployment would also need persistent checkpoints scoped to each user and a retention policy.
